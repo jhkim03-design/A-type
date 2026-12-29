@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>물수지 계산기</title>
+<style>
+body{font-family:"Malgun Gothic",system-ui,sans-serif;margin:0;padding:16px;background:#f6f7f9;color:#1c1e21}
+h1{font-size:20px}
+.grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+table{border-collapse:collapse;background:#fff;min-width:320px;margin-bottom:16px}
+caption{text-align:left;font-weight:700;padding:4px 0}
+td,th{border:1px solid #bbb;padding:4px 8px;font-size:14px}
+th{font-weight:600;background:#f0f1f3}
+input,output{width:90px;text-align:right;font:inherit;display:inline-block}
+input{background:#fff7cc;border:1px solid #c9b458;border-radius:3px}
+p{font-size:13px;color:#555}
+#diagram{width:100%;max-width:960px;background:#fff;border:1px solid #bbb;margin-bottom:16px;font-size:14px;fill:#1c1e21}
+#diagram .head{font-weight:700}
+#diagram .val{font-weight:700;fill:#0b7285}
+table{border:2px solid #333;width:360px}
+th,td{text-align:center}
+</style>
+</head>
+<body>
+<h1>PEMFC 스택 물수지 계산기</h1>
+<p>노란 칸에 값을 입력하면 바로 계산됩니다. 입력값은 저장하거나 전송하지 않습니다.</p>
+<svg id="diagram" viewBox="0 0 960 420" role="img" aria-label="스택 물수지 흐름도">
+<defs>
+<marker id="d9480f" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker>
+<marker id="1864ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1864ab"/></marker>
+<marker id="0b7285" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7285"/></marker>
+</defs>
+<text x="400" y="28" text-anchor="middle" class="head">연료전지 스택</text>
+<rect x="270" y="45" width="260" height="130" fill="#ffe8cc" stroke="#555"/>
+<rect x="270" y="175" width="260" height="70" fill="#e9ecef" stroke="#555"/>
+<rect x="270" y="245" width="260" height="130" fill="#d0ebff" stroke="#555"/>
+<text x="400" y="90" text-anchor="middle" class="head">Anode (H₂)</text>
+<text x="400" y="335" text-anchor="middle" class="head">Cathode (Air)</text>
+<text x="300" y="215" text-anchor="middle" class="head">막</text>
+<text x="400" y="360" text-anchor="middle">생성수 <tspan class="val" data-k="gen">-</tspan> g/min</text>
+<line x1="430" y1="280" x2="430" y2="140" stroke="#0b7285" stroke-width="5" marker-end="url(#0b7285)"/>
+<text x="445" y="200" text-anchor="start" class="">물 이동</text>
+<text x="445" y="220"><tspan class="val" data-k="mv">-</tspan> g/min</text>
+<line x1="20" y1="110" x2="258" y2="110" stroke="#d9480f" stroke-width="5" marker-end="url(#d9480f)"/>
+<text x="140" y="96" text-anchor="middle" class="head">H₂ 입구</text>
+<text x="140" y="138" text-anchor="middle">유입수 <tspan class="val" data-k="wa">-</tspan> g/min</text>
+<line x1="530" y1="110" x2="648" y2="110" stroke="#d9480f" stroke-width="5" marker-end="url(#d9480f)"/>
+<rect x="660" y="65" width="130" height="90" rx="10" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="725" y="92" text-anchor="middle" class="head">워터트랩</text>
+<text x="725" y="116" text-anchor="middle" class="">포집(배출수)</text>
+<text x="725" y="140" text-anchor="middle"><tspan class="val" data-k="ca">-</tspan> g/min</text>
+<line x1="790" y1="110" x2="938" y2="110" stroke="#d9480f" stroke-width="5" marker-end="url(#d9480f)"/>
+<text x="865" y="96" text-anchor="middle" class="head">Vent</text>
+<text x="865" y="138" text-anchor="middle">증기 <tspan class="val" data-k="va">-</tspan> g/min</text>
+<line x1="20" y1="310" x2="258" y2="310" stroke="#1864ab" stroke-width="5" marker-end="url(#1864ab)"/>
+<text x="140" y="296" text-anchor="middle" class="head">Air 입구</text>
+<text x="140" y="338" text-anchor="middle">유입수
